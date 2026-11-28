@@ -1,0 +1,134 @@
+{
+  "belt": {
+    "width": 512,
+    "height": 110,
+    "surfaceOffset": 6.107355864811133,
+    "sourceBounds": {
+      "x": 14,
+      "y": 244,
+      "width": 503,
+      "height": 108
+    }
+  },
+  "deck": {
+    "width": 512,
+    "height": 132,
+    "surfaceOffset": 8.39344262295082,
+    "sourceBounds": {
+      "x": 548,
+      "y": 223,
+      "width": 549,
+      "height": 142
+    }
+  },
+  "guide": {
+    "width": 124,
+    "height": 480,
+    "surfaceOffset": 0,
+    "sourceBounds": {
+      "x": 1264,
+      "y": 11,
+      "width": 117,
+      "height": 454
+    }
+  },
+  "gear": {
+    "width": 300,
+    "height": 302,
+    "surfaceOffset": 0,
+    "sourceBounds": {
+      "x": 61,
+      "y": 539,
+      "width": 432,
+      "height": 435
+    }
+  },
+  "crane": {
+    "width": 400,
+    "height": 350,
+    "surfaceOffset": 0,
+    "sourceBounds": {
+      "x": 567,
+      "y": 527,
+      "width": 500,
+      "height": 438
+    }
+  },
+  "lamp": {
+    "width": 184,
+    "height": 230,
+    "surfaceOffset": 0,
+    "sourceBounds": {
+      "x": 1173,
+      "y": 545,
+      "width": 298,
+      "height": 373
+    }
+  },
+  "battery": {
+    "width": 65,
+    "height": 128,
+    "surfaceOffset": 0,
+    "sourceBounds": {
+      "x": 176,
+      "y": 113,
+      "width": 176,
+      "height": 346
+    }
+  },
+  "helper": {
+    "width": 294,
+    "height": 380,
+    "surfaceOffset": 0,
+    "sourceBounds": {
+      "x": 572,
+      "y": 27,
+      "width": 351,
+      "height": 454
+    }
+  },
+  "chassis": {
+    "width": 210,
+    "height": 118,
+    "surfaceOffset": 0,
+    "sourceBounds": {
+      "x": 1021,
+      "y": 207,
+      "width": 472,
+      "height": 266
+    }
+  },
+  "partial-car": {
+    "width": 210,
+    "height": 136,
+    "surfaceOffset": 0,
+    "sourceBounds": {
+      "x": 42,
+      "y": 658,
+      "width": 435,
+      "height": 282
+    }
+  },
+  "finished-car": {
+    "width": 210,
+    "height": 148,
+    "surfaceOffset": 0,
+    "sourceBounds": {
+      "x": 543,
+      "y": 624,
+      "width": 449,
+      "height": 316
+    }
+  },
+  "console": {
+    "width": 141,
+    "height": 180,
+    "surfaceOffset": 0,
+    "sourceBounds": {
+      "x": 1119,
+      "y": 563,
+      "width": 314,
+      "height": 402
+    }
+  }
+}

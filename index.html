@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#153650" />
+  <meta name="description" content="Артур. Большое робоприключение — Город потерянных шестерёнок." />
+  <title>Артур · Город потерянных шестерёнок</title>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./src/style.css" />
+  <script defer src="./vendor/phaser.min.js"></script>
+  <script type="module" src="./src/game.js"></script>
+</head>
+<body>
+  <main id="game-shell" aria-label="Артур. Город потерянных шестерёнок">
+    <div id="backdrop" aria-hidden="true"><img src="./assets/city/city.webp" alt="" /><img src="./assets/city/city.webp" alt="" /><img src="./assets/city/city.webp" alt="" /></div>
+    <div id="game"></div>
+    <header class="hud">
+      <div class="hud-left">
+        <div class="hearts" id="hearts" role="img" aria-label="Сердечки: 3 из 3"><span>♥</span><span>♥</span><span>♥</span></div>
+        <div class="gear-counter" aria-label="Собрано шестерёнок"><img src="./assets/city/gear.png" alt="Шестерёнки" /><strong id="gear-count">0 <small>/ 5</small></strong></div>
+      </div>
+      <button id="pause" class="icon-button" aria-label="Пауза" title="Пауза (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg></button>
+    </header>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <div id="loading" class="screen-overlay"><div class="loading-ring"></div><p>Строим Робогород…</p></div>
+    <div id="intro" class="screen-overlay" hidden><div class="mission-card"><span class="eyebrow">АРТУР · БОЛЬШОЕ РОБОПРИКЛЮЧЕНИЕ</span><h1>Город потерянных<br /><em>шестерёнок</em></h1><div class="mission-gears" aria-hidden="true">✦ &nbsp; ✦ &nbsp; ✦</div><p>Найди 5 золотых шестерёнок<br />и помоги синему роботу открыть фабрику!</p><button id="play" class="primary-button">ИГРАТЬ <span>▶</span></button></div></div>
+    <div id="pause-overlay" class="screen-overlay" hidden><div class="menu-card"><span class="eyebrow">МОЖНО ПЕРЕДОХНУТЬ</span><h2>Жду тебя, Артур!</h2><button id="resume" class="primary-button">ПРОДОЛЖИТЬ ▶</button><button id="music-toggle" class="text-button">Музыка: включена</button><button id="restart" class="text-button">Начать уровень заново</button></div></div>
+    <div id="arrival" class="screen-overlay arrival" hidden><div class="menu-card"><span class="eyebrow">ГОРОД ПОТЕРЯННЫХ ШЕСТЕРЁНОК</span><h2>Молодец, Артур!</h2><p>Все шестерёнки найдены.<br />Ты открыл фабрику!</p><div class="next-destination"><span>СЛЕДУЮЩАЯ ОСТАНОВКА</span><strong>Фабрика весёлых роботов</strong></div><button id="replay" class="primary-button">ИГРАТЬ ЕЩЁ РАЗ ↻</button></div></div>
+    <div id="error-overlay" class="screen-overlay" hidden><div class="menu-card"><h2>Не удалось открыть игру</h2><p id="error-message">Обновите страницу.</p><button id="reload" class="primary-button">ПОПРОБОВАТЬ ЕЩЁ</button></div></div>
+    <nav class="controls" aria-label="Управление Артуром">
+      <div class="direction-controls">
+        <button class="control move-control" data-action="left" aria-label="Влево"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 10 15 24l15 14" /></svg><span>ВЛЕВО</span></button>
+        <button class="control move-control" data-action="right" aria-label="Вправо"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m18 10 15 14-15 14" /></svg><span>ВПРАВО</span></button>
+      </div>
+      <button class="control jump-control" data-action="jump" aria-label="Прыжок"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 37V11M12 23l12-12 12 12" /></svg><span>ПРЫЖОК</span></button>
+    </nav>
+    <audio id="level-music" preload="auto" loop src="./assets/audio/artur_level1_robocity_new.mp3"></audio>
+  </main>
+  <noscript>Для игры нужно включить JavaScript в браузере.</noscript>
+</body>
+</html>

@@ -1,0 +1,178 @@
+{
+  "platform": {
+    "width": 512,
+    "height": 140,
+    "surfaceOffset": 23.18840579710145,
+    "sourceBounds": {
+      "x": 17,
+      "y": 173,
+      "width": 552,
+      "height": 151
+    }
+  },
+  "pillar": {
+    "width": 159,
+    "height": 400,
+    "surfaceOffset": 0,
+    "sourceBounds": {
+      "x": 684,
+      "y": 19,
+      "width": 169,
+      "height": 426
+    }
+  },
+  "bridge": {
+    "width": 512,
+    "height": 88,
+    "surfaceOffset": 1.8754578754578755,
+    "sourceBounds": {
+      "x": 974,
+      "y": 244,
+      "width": 546,
+      "height": 94
+    }
+  },
+  "tree": {
+    "width": 434,
+    "height": 460,
+    "surfaceOffset": 0,
+    "sourceBounds": {
+      "x": 40,
+      "y": 465,
+      "width": 492,
+      "height": 521
+    }
+  },
+  "lamp": {
+    "width": 241,
+    "height": 410,
+    "surfaceOffset": 0,
+    "sourceBounds": {
+      "x": 617,
+      "y": 466,
+      "width": 308,
+      "height": 524
+    }
+  },
+  "crates": {
+    "width": 178,
+    "height": 210,
+    "surfaceOffset": 0,
+    "sourceBounds": {
+      "x": 1105,
+      "y": 545,
+      "width": 304,
+      "height": 358
+    }
+  },
+  "gear": {
+    "width": 100,
+    "height": 100,
+    "surfaceOffset": 0,
+    "sourceBounds": {
+      "x": 137,
+      "y": 112,
+      "width": 304,
+      "height": 304
+    }
+  },
+  "helper": {
+    "width": 134,
+    "height": 220,
+    "surfaceOffset": 0,
+    "sourceBounds": {
+      "x": 633,
+      "y": 14,
+      "width": 267,
+      "height": 439
+    }
+  },
+  "car": {
+    "width": 180,
+    "height": 133,
+    "surfaceOffset": 0,
+    "sourceBounds": {
+      "x": 1040,
+      "y": 104,
+      "width": 421,
+      "height": 312
+    }
+  },
+  "gate": {
+    "width": 492,
+    "height": 440,
+    "surfaceOffset": 0,
+    "sourceBounds": {
+      "x": 32,
+      "y": 528,
+      "width": 498,
+      "height": 445
+    }
+  },
+  "door": {
+    "width": 324,
+    "height": 330,
+    "surfaceOffset": 0,
+    "sourceBounds": {
+      "x": 595,
+      "y": 595,
+      "width": 362,
+      "height": 369
+    }
+  },
+  "beacon": {
+    "width": 68,
+    "height": 120,
+    "surfaceOffset": 0,
+    "sourceBounds": {
+      "x": 1133,
+      "y": 529,
+      "width": 253,
+      "height": 447
+    }
+  },
+  "wheel": {
+    "width": 150,
+    "height": 180,
+    "surfaceOffset": 0,
+    "sourceBounds": {
+      "x": 207,
+      "y": 30,
+      "width": 353,
+      "height": 424
+    }
+  },
+  "drone": {
+    "width": 273,
+    "height": 160,
+    "surfaceOffset": 0,
+    "sourceBounds": {
+      "x": 797,
+      "y": 55,
+      "width": 571,
+      "height": 335
+    }
+  },
+  "bug": {
+    "width": 194,
+    "height": 160,
+    "surfaceOffset": 0,
+    "sourceBounds": {
+      "x": 155,
+      "y": 513,
+      "width": 516,
+      "height": 426
+    }
+  },
+  "turret": {
+    "width": 177,
+    "height": 180,
+    "surfaceOffset": 0,
+    "sourceBounds": {
+      "x": 871,
+      "y": 527,
+      "width": 406,
+      "height": 414
+    }
+  }
+}
