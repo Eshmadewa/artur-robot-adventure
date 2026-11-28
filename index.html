@@ -5,11 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
   <meta name="theme-color" content="#153650" />
   <meta name="description" content="Артур. Большое робоприключение — Город потерянных шестерёнок." />
-  <title>Артур · Город потерянных шестерёнок</title>
-  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+  <title>Артур: большое приключение</title>
+  <link rel="icon" href="./assets/icons/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Артур" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="stylesheet" href="./src/style.css" />
+  <link rel="stylesheet" href="./src/main-menu.css" />
   <script defer src="./vendor/phaser.min.js"></script>
   <script type="module" src="./src/game.js"></script>
+  <script type="module" src="./src/fullscreen.js"></script>
 </head>
 <body>
   <main id="game-shell" aria-label="Артур. Город потерянных шестерёнок">
@@ -22,9 +30,25 @@
       </div>
       <button id="pause" class="icon-button" aria-label="Пауза" title="Пауза (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg></button>
     </header>
+    <button id="fullscreen" class="icon-button fullscreen-button" aria-label="На весь экран" aria-pressed="false" title="На весь экран">⛶</button>
+    <div id="fullscreen-status" class="fullscreen-status" role="status" aria-live="polite" hidden></div>
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
     <div id="loading" class="screen-overlay"><div class="loading-ring"></div><p>Строим Робогород…</p></div>
-    <div id="intro" class="screen-overlay" hidden><div class="mission-card"><span class="eyebrow">АРТУР · БОЛЬШОЕ РОБОПРИКЛЮЧЕНИЕ</span><h1>Город потерянных<br /><em>шестерёнок</em></h1><div class="mission-gears" aria-hidden="true">✦ &nbsp; ✦ &nbsp; ✦</div><p>Найди 5 золотых шестерёнок<br />и помоги синему роботу открыть фабрику!</p><button id="play" class="primary-button">ИГРАТЬ <span>▶</span></button></div></div>
+    <div id="intro" class="screen-overlay" hidden>
+      <section class="welcome" aria-label="Артур: большое приключение">
+        <img class="city" src="./assets/city/city.webp" alt="" />
+        <div class="sunlight" aria-hidden="true"></div><div class="shade" aria-hidden="true"></div>
+        <h1 class="title"><span class="name">АРТУР</span><span class="adventure">Большое приключение</span></h1>
+        <p hidden>Найди 5 золотых шестерёнок<br />и помоги синему роботу открыть фабрику!</p>
+        <div class="platform" aria-hidden="true"></div>
+        <div class="characters">
+          <img class="robot blue" src="./assets/city/helper.png" alt="Синий робот-помощник" />
+          <img class="robot yellow" src="./assets/factory/helper.png" alt="Жёлтый робот-помощник" />
+          <img class="artur" src="./assets/ui/artur-main.png" alt="Артур в своём футуристическом костюме" />
+        </div>
+        <button id="play" class="play" aria-label="Играть"><span class="triangle" aria-hidden="true"></span><span>ИГРАТЬ</span></button>
+      </section>
+    </div>
     <div id="pause-overlay" class="screen-overlay" hidden><div class="menu-card"><span class="eyebrow">МОЖНО ПЕРЕДОХНУТЬ</span><h2>Жду тебя, Артур!</h2><button id="resume" class="primary-button">ПРОДОЛЖИТЬ ▶</button><button id="music-toggle" class="text-button">Музыка: включена</button><button id="restart" class="text-button">Начать уровень заново</button></div></div>
     <div id="arrival" class="screen-overlay arrival" hidden><div class="menu-card"><span class="eyebrow">ГОРОД ПОТЕРЯННЫХ ШЕСТЕРЁНОК</span><h2>Молодец, Артур!</h2><p>Все шестерёнки найдены.<br />Ты открыл фабрику!</p><div class="next-destination"><span>СЛЕДУЮЩАЯ ОСТАНОВКА</span><strong>Фабрика весёлых роботов</strong></div><button id="replay" class="primary-button">ИГРАТЬ ЕЩЁ РАЗ ↻</button></div></div>
     <div id="error-overlay" class="screen-overlay" hidden><div class="menu-card"><h2>Не удалось открыть игру</h2><p id="error-message">Обновите страницу.</p><button id="reload" class="primary-button">ПОПРОБОВАТЬ ЕЩЁ</button></div></div>
