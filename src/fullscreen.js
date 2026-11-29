@@ -1,47 +1,84 @@
 const shell = document.getElementById('game-shell');
 const button = document.getElementById('fullscreen');
-const status = document.getElementById('fullscreen-status');
+const nativeActive = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
 let pending = false;
-let hintTimer;
+let targetNative = false;
+let wasNative = false;
+let nativeBlocked = false;
+let requestTimer;
+let attempt = 0;
 
-const active = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
-const sync = () => {
-  const label = active() ? 'Выйти из полноэкранного режима' : 'На весь экран';
-  button.setAttribute('aria-pressed', String(active()));
-  button.setAttribute('aria-label', label);
-  button.title = label;
-  // The existing Phaser resize observer keeps the camera and controls proportional.
-  requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
-};
-const hint = message => {
-  clearTimeout(hintTimer);
-  status.textContent = message;
-  status.hidden = false;
-  hintTimer = setTimeout(() => { status.hidden = true; }, 4500);
-};
-
-button.addEventListener('click', async () => {
-  if (pending) return;
+function api() {
   const standard = typeof shell.requestFullscreen === 'function';
-  const enter = standard ? shell.requestFullscreen : shell.webkitRequestFullscreen;
-  const exit = document.exitFullscreen || document.webkitExitFullscreen;
-  const allowed = standard ? document.fullscreenEnabled !== false : document.webkitFullscreenEnabled !== false;
-  if (!active() && (!enter || !exit || !allowed)) {
-    hint('Этот браузер не поддерживает полноэкранный режим. Можно добавить игру на главный экран телефона.');
+  return {
+    enter: standard ? shell.requestFullscreen : shell.webkitRequestFullscreen || shell.webkitRequestFullScreen,
+    exit: document.exitFullscreen || document.webkitExitFullscreen || document.webkitCancelFullScreen,
+    allowed: (standard ? document.fullscreenEnabled : document.webkitFullscreenEnabled) !== false
+  };
+}
+function resizeViewport() {
+  const viewport = window.visualViewport;
+  const native = nativeActive();
+  shell.style.setProperty('--game-visible-width', Math.round(native ? innerWidth : viewport?.width || innerWidth) + 'px');
+  shell.style.setProperty('--game-visible-height', Math.round(native ? innerHeight : viewport?.height || innerHeight) + 'px');
+  shell.style.setProperty('--game-visible-top', Math.round(native ? 0 : viewport?.offsetTop || 0) + 'px');
+  shell.style.setProperty('--game-visible-left', Math.round(native ? 0 : viewport?.offsetLeft || 0) + 'px');
+  requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+}
+function finishRequest() { clearTimeout(requestTimer); pending = false; }
+function sync() {
+  const native = nativeActive();
+  if (native) shell.classList.add('immersive');
+  else if (wasNative) shell.classList.remove('immersive');
+  wasNative = native;
+  if (pending && native === targetNative) finishRequest();
+  const support = api();
+  const canRequest = typeof support.enter === 'function' && support.allowed && !nativeBlocked;
+  const viewportMode = shell.classList.contains('immersive');
+  button.setAttribute('aria-pressed', String(native || (!canRequest && viewportMode)));
+  button.setAttribute('aria-busy', String(pending));
+  button.setAttribute('aria-label', native ? 'Выйти из полноэкранного режима' : canRequest ? 'На весь экран' : viewportMode ? 'Свернуть игровое поле' : 'Развернуть игровое поле');
+  button.title = button.getAttribute('aria-label');
+  shell.dataset.screenMode = native ? 'native' : viewportMode ? 'viewport' : 'window';
+  resizeViewport();
+}
+function useViewport() {
+  finishRequest();
+  nativeBlocked = true;
+  shell.classList.add('immersive');
+  sync();
+}
+button.addEventListener('click', () => {
+  if (pending) return;
+  const support = api();
+  const entering = !nativeActive();
+  if (entering && (typeof support.enter !== 'function' || !support.allowed || nativeBlocked)) {
+    shell.classList.toggle('immersive');
+    sync();
     return;
   }
+  if (!entering && typeof support.exit !== 'function') { finishRequest(); sync(); return; }
+  const requestId = ++attempt;
   pending = true;
+  targetNative = entering;
+  button.setAttribute('aria-busy', 'true');
+  requestTimer = setTimeout(() => {
+    if (requestId !== attempt) return;
+    if (nativeActive() !== entering) useViewport();
+    else { finishRequest(); sync(); }
+  }, 1800);
   try {
-    if (active()) await exit.call(document);
-    else await enter.call(shell, ...(standard ? [{ navigationUI: 'hide' }] : []));
-    status.hidden = true;
-  } catch {
-    hint('Браузер не разрешил полноэкранный режим. Попробуйте открыть игру в отдельной вкладке.');
-  } finally {
-    pending = false;
-    sync();
-  }
+    // Preserve the user gesture and support WebKit methods that return void.
+    const request = entering ? support.enter.call(shell) : support.exit.call(document);
+    if (request?.then) request.then(() => { if (requestId === attempt) sync(); }, () => { if (requestId === attempt) useViewport(); });
+    else sync();
+  } catch { useViewport(); }
 });
-document.addEventListener('fullscreenchange', sync);
-document.addEventListener('webkitfullscreenchange', sync);
+for (const type of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(type, sync);
+for (const type of ['fullscreenerror', 'webkitfullscreenerror']) document.addEventListener(type, () => { if (pending) useViewport(); });
+// As in Olivia: the child starts playing directly in the expanded browser area.
+document.getElementById('play').addEventListener('click', () => { shell.classList.add('immersive'); sync(); });
+window.visualViewport?.addEventListener('resize', resizeViewport);
+window.visualViewport?.addEventListener('scroll', resizeViewport);
+window.addEventListener('orientationchange', resizeViewport);
 sync();

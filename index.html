@@ -15,9 +15,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="stylesheet" href="./src/style.css" />
   <link rel="stylesheet" href="./src/main-menu.css" />
+  <link rel="stylesheet" href="./src/fullscreen.css?v=0.5.1" />
   <script defer src="./vendor/phaser.min.js"></script>
   <script type="module" src="./src/game.js"></script>
-  <script type="module" src="./src/fullscreen.js"></script>
+  <script type="module" src="./src/fullscreen.js?v=0.5.1"></script>
 </head>
 <body>
   <main id="game-shell" aria-label="Артур. Город потерянных шестерёнок">
@@ -31,7 +32,6 @@
       <button id="pause" class="icon-button" aria-label="Пауза" title="Пауза (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg></button>
     </header>
     <button id="fullscreen" class="icon-button fullscreen-button" aria-label="На весь экран" aria-pressed="false" title="На весь экран">⛶</button>
-    <div id="fullscreen-status" class="fullscreen-status" role="status" aria-live="polite" hidden></div>
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
     <div id="loading" class="screen-overlay"><div class="loading-ring"></div><p>Строим Робогород…</p></div>
     <div id="intro" class="screen-overlay" hidden>
